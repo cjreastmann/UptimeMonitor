@@ -9,13 +9,24 @@ def check_minecraft(address: str) -> CheckResult:
     checked_at = datetime.now(timezone.utc)
 
     try:
-        # TODO: look up the server
-        # TODO: ask for its status
-        # TODO: return an "up" result with latency and players
-        ...
-    except Exception:
-        # TODO: return a "down" result
-        ...
+        server = JavaServer.lookup(address)
+        status = server.status()
+        return CheckResult(
+            name = address,
+            target_type = "minecraft",
+            is_up = True,
+            last_checked = checked_at,
+            latency_ms= status.latency,
+            player_count= status.players.online,
+        )
+    except Exception as error:
+        print(f"Checked fail for {address}: {error}:")
+        return CheckResult(
+            name = address,
+            target_type = "minecraft",
+            is_up = True,
+            last_checked = checked_at,
+        )
 
 
 if __name__ == "__main__":
