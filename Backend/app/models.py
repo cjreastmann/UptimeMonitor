@@ -1,12 +1,13 @@
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Literal
 
 
 @dataclass
 class CheckResult:
     name: str
-    # TODO: type of target ("minecraft", "website", "steam")
-    # TODO: whether it's up
-    # TODO: when it was checked
-    # TODO: latency, may be None (put defaults last)
-    # TODO: player count, may be None
+    target_type: Literal["minecraft", "steam", "website"]
+    is_up: bool
+    last_checked: datetime
+    latency_ms: float | None = None
+    player_count: int | None = None
