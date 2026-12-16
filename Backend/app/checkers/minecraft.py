@@ -24,7 +24,7 @@ def check_minecraft(address: str) -> CheckResult:
         return CheckResult(
             name = address,
             target_type = "minecraft",
-            is_up = True,
+            is_up = False,
             last_checked = checked_at,
         )
 
